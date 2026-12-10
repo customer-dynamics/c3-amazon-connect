@@ -306,7 +306,10 @@ export class AgentAssistedPaymentIVR {
 		new ManagedPolicy(this.stack, 'C3AgentAssistedIVRPolicy', {
 			statements: [
 				new PolicyStatement({
-					actions: ['connect:UpdateContactAttributes'],
+					actions: [
+						'connect:UpdateContactAttributes',
+						'connect:DescribeContact',
+					],
 					resources: [`${this.amazonConnectInstanceArn}/contact/*`],
 					effect: Effect.ALLOW,
 				}),
